@@ -12,13 +12,13 @@ fnv1a ws = fnv1a' (pad ws)
 
 pad : {msgLen,chunks,padding}
      ( fin msgLen
-     , chunks     == (msgLen+63) / 64
-     , padding    == (64 - msgLen % 64) % 64
+     , chunks     == (msgLen+7) / 8
+     , padding    == (8 - msgLen % 8) % 8
      )
-     => [msgLen] -> [chunks][64]
+     => [msgLen] -> [chunks][8]
 pad msg = split (msg # (zero:[padding]))
 
-fnv1a' : {chunks} (fin chunks) => [chunks][64] -> [64]
+fnv1a' : {chunks} (fin chunks) => [chunks][8] -> [64]
 fnv1a' msg = Ss ! 0
   where
    Ss = [fnv1a_offset_basis] #
@@ -27,8 +27,8 @@ fnv1a' msg = Ss ! 0
            | m <- msg
            ]
 
-block : [64] -> [64] -> [64]
-block state val = (state ^ val) * fnv1a_prime
+block : {padding} ( padding == 64 - 8) => [64] -> [8] -> [64]
+block state val = (state ^ ((zero : [padding]) # val)) * fnv1a_prime
 
 fnv1a_offset_basis : [64]
 fnv1a_offset_basis = 14695981039346656037
