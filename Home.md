@@ -1,1 +1,5 @@
-Welcome to the cryptol wiki!
+Cryptol: A Domain Specific Language for Cryptography
+====================================================
+
+
+* [Some notes on the Semantics of Cryptol](CryptolSemantics)
