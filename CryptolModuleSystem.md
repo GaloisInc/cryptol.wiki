@@ -23,7 +23,7 @@ For example, here is what a typical module might look like:
      import ThatOneModule
      import TheOtherModule
 
-     myFun x = x + 0x10
+     myFun x      = x + 0x10
      myOtherFun y = y + myFun y
 
 
