@@ -27,6 +27,13 @@ For example, here is what a typical module might look like:
      myOtherFun y = y + myFun y
 
 
+Import Declarations
+-------------------
+
+An *import declaration* is used to specify that one module uses some of the declarations in another module.  Import declarations are written at the top of a module, right after the `where` following the module's name.
+
+
+
 
 
 
