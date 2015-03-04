@@ -18,7 +18,7 @@ that they are available for use in other modules.  Other declarations may be *pr
 
 For example, here is what a typical module might look like:
 
-     **module** MyModule where
+     module MyModule where
      
      import ThatOneModule
      import TheOtherModule
