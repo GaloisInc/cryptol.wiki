@@ -30,6 +30,25 @@ myFun x      = x + 0x10
 myOtherFun y = y + myFun y
 </pre>
 
+Public and Private Declarations
+-------------------------------
+
+By default, all declarations in a module are *public*, which means that they may be used in other modules.  Sometimes, it is convenient to define declarations that are not visible in other modules, for example, to avoid name clashes, or to make it explicit that some declarations are not part of the module's interface.  This is done using the keyword ''private'':
+<pre>
+<b>module</b> A <b>where</b>
+
+x = y + z
+
+<b>private</b>
+  y = 0x10
+  z = 0x20
+</pre>
+In this example, the module `A` contains one public name `x` and two private ones `y`, and `z`.
+
+
+
+
+
 Import Declarations
 -------------------
 
