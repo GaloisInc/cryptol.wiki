@@ -83,6 +83,21 @@ This means that all public names defined in module *ModuleName* are now in scope
   z = x + y
 </pre>
 
+If a name used in the program may be resolved via an import from two different modules, then the program is ambiguous and should be rejected.    However, declarations in the current module will "shadow" imported names so, effectively, they take precedence.  For example, in the following program, the value `z` defined in module `B` will evaluate to `0x20`, because `x` will refer to the locally defined `x` and `y` will be imported from `A`.
+<pre>
+<b>module</b> A <b>where</b>
+  x = 0x10
+  y = 0x20
+
+<b>module</b> B <b>where</b>
+  <b>import</b> A
+  x = 0x00
+  z = x + y
+</pre>
+
+
+
+
 
 
 
