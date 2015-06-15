@@ -43,7 +43,18 @@ x = y + z
   y = 0x10
   z = 0x20
 </pre>
-In this example, the module `A` contains one public name `x` and two private ones `y`, and `z`.
+In this example, the module `A` contains one public name, `x`, and two private ones: `y`, and `z`.  Multiple private declarations may be written either in the same block, or in multiple blocks, for example, like this:
+<pre>
+<b>module</b> A <b>where</b>
+
+x = y + z
+
+<b>private</b>
+  y = 0x10
+
+<b>private</b>
+  z = 0x20
+</pre>
 
 
 
