@@ -68,6 +68,8 @@ An *import declaration* is used to specify that one module uses some of the decl
 <b>import</b> <i>ModuleName</i> <i>OptionalQualifier</i> <i>OptionalImportList</i>
 </pre>
 
+### Simple Imports
+
 The simplest form of an import is as follows:
 <pre>
 <b>import</b> <i>ModuleName</i>
@@ -83,7 +85,7 @@ This means that all public names defined in module *ModuleName* are now in scope
   z = x + y
 </pre>
 
-If a name used in the program may be resolved via an import from two different modules, then the program is ambiguous and should be rejected.    However, declarations in the current module will "shadow" imported names so, effectively, they take precedence.  For example, in the following program, the value `z` defined in module `B` will evaluate to `0x20`, because `x` will refer to the locally defined `x` and `y` will be imported from `A`.
+If a name used in the program may be resolved via an import from two different modules, then the program is ambiguous and should be rejected.    However, declarations in the current module will "shadow" imported names so, effectively, they take precedence.  For example, consider the following two modules:
 <pre>
 <b>module</b> A <b>where</b>
   x = 0x10
@@ -94,7 +96,7 @@ If a name used in the program may be resolved via an import from two different m
   x = 0x00
   z = x + y
 </pre>
-
+These two modules are well formed, and the value of `z` defined in module `B` will evaluate to `0x20`, because `x` will refer to the locally defined `x`, and `y` will be imported from `A`.
 
 
 
