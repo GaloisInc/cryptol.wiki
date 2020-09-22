@@ -1,3 +1,5 @@
+Abstract syntax for the *core* system:
+
 ```Haskell
 
 data File =
