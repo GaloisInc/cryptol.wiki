@@ -14,9 +14,10 @@ data Signature = Signature
   }
 
 data SignatureMember =
-    TypeParameter   Name Kind
+  | TypeParameter   Name Kind
   | TypeConstraint  Constraint
   | ValueParameter  Name Schema
+  | Import          ModuleName
 
 
 data Module =
