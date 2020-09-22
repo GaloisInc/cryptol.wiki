@@ -17,7 +17,7 @@ data SignatureMember =
   | TypeParameter   Name Kind
   | TypeConstraint  Constraint
   | ValueParameter  Name Schema
-  | Import          ModuleName Alias
+  | Import          ModuleName
 
 
 data Module =
@@ -36,13 +36,12 @@ Must provide definitions for all signature imports
 data ModuleInstanceDef = ModuleInstanceDef
   { miName        :: ModuleName
   , miFunctor     :: ModuleName
-  , miParameters  :: [ (Alias, ModuleName) ]
-    -- ^ The `Alias` referes to a `SignatureImport` in `miFunctor`
+  , miParameters  :: [ (ModuleParameterName, ModuleName) ]
   }
 
 data ModuleMember = 
-    ImportModule    ModuleName    Alias
-  | ImportSignature SignatureName Alias
+    ImportModule    ModuleName
+  | ModuleParameter ModuleParameterName SignatureName
   | NestedModule    Module
   
   | ValDef                      -- ^ Usual value definition, details omitted
