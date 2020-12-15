@@ -25,7 +25,7 @@ Syntactic sugar:
 
 Example 1: Basic use
 
-    module A where // A top level (ordinary) module
+    module A where   // A top level (ordinary) module
 
       module B where // A nested module declaration
         x = 0x2
@@ -38,10 +38,8 @@ Example 1: Basic use
 
 Example 2: Nested modules may refer to each other
 
-    // Top level module
     module A where
 
-      // Nested module
       module B where
         x = 0x2
 
@@ -57,18 +55,17 @@ Example 2: Nested modules may refer to each other
 
 Example 3:
 
-    // Top
-    module A where // A top level module
+    module A where
 
-      // Nested module
       module B where
         x = 0x2
 
-    // Another top level module
     module C where
 
       import qualified A    // Brings `A::B` into scope
       import A::B           // This is the `B` imported above
+
+
 
 Signatures and Functors
 =======================
