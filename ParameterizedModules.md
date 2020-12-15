@@ -121,15 +121,21 @@ is equivalent to
 
 There may be only one such declaration per module.
 
+Instantiating Modules
+=====================
 
-
-Module insantiation and renaming:
+New modules may be defined with a *module instantiation declaraiont*:
 
     module A = M { P = N }
-    // Defines a new module entity `A`
-    // `M` is a functor that must be in scope, with a parameter `P`
-    // `N` is a module entity that's in scope
-    // `N` must satisfy the `P`'s signature (which need not be in scope here)
+
+* This declaration defines a new module entity `A`, that may be used like any other module.
+* `M` and `N` are module entities
+   - `M` must contain a parameter declaration `P : S`
+   - `N` must be a module that *matches* the signature `S`
+
+Syntactic sugar:
+  * omit parameter name if `M` has only a single parameter 
+
 
 
 
