@@ -67,22 +67,61 @@ Example 3:
 
 
 
-Signatures and Functors
-=======================
+Signatures
+==========
 
 A *signature* is a named set of module parameters, which may be:
   - type parameters of a specific kind
   - constraints on the type parameters
   - value parameters, of a specifc (possibly polymorphic) type
 
-Signatures are *not* top level entities, and as such must reside within a
-module.
+Example:
 
-A *functor* is an incomplete module, parameterized by one or more signatures.
-Parameters are added to a module using a `parameter` declarations:
+    signature A where
+      type n : #                  // type parameter
+      type constraint (n <= 64)   // constraint on type parameter
+      len : [n]                   // value parameter
 
-    parameter P : S   // `P` is the parameter name,
+A declaration like the above defines a new *signature* entity called `A`.
+  * Signature declarations reside within other modules.
+  * The parameter names in a signature shadow names from the outer module scope.
+
+Parameterized Modules
+=====================
+
+A module may be parameterized by a signature, with a *parameter* declaration:
+
+    parameter P : S   // `P` is the parameter name
                       // `S` is the name of a signature that is in scope
+
+A parameter declaration is similar to an `import`, in that it brings the
+parameters from the specified signature in scope---the parameters may be used
+like ordinary values or types.
+
+Similar to imports, parameters may be brought into scope with a qualifier:
+
+    parameter P : S as Q
+
+A declaration like this would bring the parameters from `S` in scope qualified
+by the prefix `Q`
+
+Syntactic sugar:
+  - unnamed parmameters: the parameter name is derived from the signature name
+  - combined parameter and signature declaration:
+
+    parameter
+      v : [64]
+
+is equivalent to
+
+    signature Anon
+      v : [64]
+
+    parameter Anon : Anon
+
+There may be only one such declaration per module.
+
+
 
 Module insantiation and renaming:
 
