@@ -18,10 +18,10 @@ Modules may be nested.
     - a top-level module, found in the usual way
     - a named module entity that is in scope
 
-Syntactic sugar:
-  - Define and import a nested module (see Example 1)
-  - Import a nested module (see Example 3)
 
+
+Examples
+--------
 
 Example 1: Basic use
 
@@ -53,7 +53,7 @@ Example 2: Nested modules may refer to each other
       // y = x            // Error: `x` is not in scope
 
 
-Example 3:
+Example 3: Importing a nested module
 
     module A where
 
@@ -65,6 +65,31 @@ Example 3:
       import qualified A    // Brings `A::B` into scope
       import A::B           // This is the `B` imported above
 
+Syntactic sugar
+---------------
+  - Define and import a nested module (see Example 1)
+```
+import module A where
+  ...
+```
+means
+```
+module A where
+  ...
+
+import A
+```
+
+
+  - Import a nested module (see Example 3)
+```
+import B from A
+```
+means
+```
+import A as Anon
+import Anon::B
+```
 
 
 Signatures
@@ -73,7 +98,7 @@ Signatures
 A *signature* is a named set of module parameters, which may be:
   - type parameters of a specific kind
   - constraints on the type parameters
-  - value parameters, of a specifc (possibly polymorphic) type
+  - value parameters, of a specific (possibly polymorphic) type
 
 Example:
 
@@ -105,7 +130,9 @@ Similar to imports, parameters may be brought into scope with a qualifier:
 A declaration like this would bring the parameters from `S` in scope qualified
 by the prefix `Q`
 
-Syntactic sugar:
+Syntactic sugar
+---------------
+ 
   - unnamed parmameters: the parameter name is derived from the signature name
   - combined parameter and signature declaration:
 
