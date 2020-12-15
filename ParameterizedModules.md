@@ -166,4 +166,34 @@ module Anon where
 module A = M with { P = Anon }  // P is the only parameter of `M`
 ```
 
+Generative and Application
+==========================
+
+Instantiating a module with the same parameters gives rise to the same module.  For example, consider:
+```
+module A = M with { P = N }
+module B = N with { P = N }
+```
+`A` and `B` are two distinct module entities that refer to the *same* module.
+This can be observed when resolving names, or with `newtypes`.
+
+Anonymous modules generate new modules distinct from everything else.  Consider, for example:
+```
+module C = M with x = 64
+module D = M with x = 64
+```
+`C` and `D` are two distinct module entities that refer to *different* modules, because
+the desugared version is:
+```
+module Anon1 where
+  x = 64
+module Anon2 where
+  x = 62
+module C = M with { P = Anon1 }
+module D = M with { P = Anon2 }
+```
+
+
+
+
 
