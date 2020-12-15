@@ -205,7 +205,7 @@ module A = M with { P = Anon }  // P is the only parameter of `M`
 import M with x = 64
 ```
 
-Generative and Application
+Generative and Applicative
 ==========================
 
 Instantiating a module with the same parameters gives rise to the same module.  For example, consider:
