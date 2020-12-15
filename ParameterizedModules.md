@@ -69,7 +69,7 @@ Syntactic sugar
 ---------------
   - Define and import a nested module (see Example 1)
 ```
-import module A where
+import module A where // Also a variant where the name can be omitted
   ...
 ```
 means
