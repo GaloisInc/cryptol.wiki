@@ -211,7 +211,7 @@ Generative and Applicative
 Instantiating a module with the same parameters gives rise to the same module.  For example, consider:
 ```
 module A = M with { P = N }
-module B = N with { P = N }
+module B = M with { P = N }
 ```
 `A` and `B` are two distinct module entities that refer to the *same* module.
 This can be observed when resolving names, or with `newtypes`.
