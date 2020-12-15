@@ -126,16 +126,44 @@ Instantiating Modules
 
 New modules may be defined with a *module instantiation declaraiont*:
 
-    module A = M { P = N }
+    module A = M with { P = N1; Q = N2 }
 
 * This declaration defines a new module entity `A`, that may be used like any other module.
-* `M` and `N` are module entities
-   - `M` must contain a parameter declaration `P : S`
-   - `N` must be a module that *matches* the signature `S`
+* `M`, `N1`, and `N2` are module entities
+   - `M` must contain a parameter declarations `P : S1` and `Q : S2`
+   - `N1` should *match* `S1` and `N2` `S2`.
 
 Syntactic sugar:
-  * omit parameter name if `M` has only a single parameter 
-
-
+  * omit parameter name if `M` has only a single parameter:
+```
+module A = M with N
+```
+  * inline module declarations:
+```
+module A = M with
+  module P where
+    ...
+  module Q where
+    ...
+```
+means:
+```
+module Anon1 where
+  ...
+module Anon2 where
+   ...
+module A = M with { P = Anon1, Q = Anon2 }
+```
+   * inline declarations when only a single signature parameter:
+```
+module A = M with
+  x = 64
+```
+means:
+```
+module Anon where
+  x = 64
+module A = M with { P = Anon }  // P is the only parameter of `M`
+```
 
 
