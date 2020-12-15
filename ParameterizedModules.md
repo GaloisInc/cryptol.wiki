@@ -133,20 +133,28 @@ by the prefix `Q`
 Syntactic sugar
 ---------------
  
-  - unnamed parmameters: the parameter name is derived from the signature name
+  - unnamed parameters
+```
+parameter S
+```
+means
+```
+parameter S : S
+```
+
   - combined parameter and signature declaration:
+```
+parameter
+  v : [64]
+```
+means
+```
+signature Anon
+  v : [64]
 
-    parameter
-      v : [64]
-
-is equivalent to
-
-    signature Anon
-      v : [64]
-
-    parameter Anon : Anon
-
-There may be only one such declaration per module.
+parameter Anon : Anon
+```
+Multiple anonymous parameter blocks are combined into a single anonymous signature and parameter.
 
 Instantiating Modules
 =====================
@@ -192,6 +200,10 @@ module Anon where
   x = 64
 module A = M with { P = Anon }  // P is the only parameter of `M`
 ```
+   * combined import and instantiation
+```
+import M with x = 64
+```
 
 Generative and Application
 ==========================
@@ -220,6 +232,24 @@ module C = M with { P = Anon1 }
 module D = M with { P = Anon2 }
 ```
 
+
+Core Abstract Syntax
+=====================
+
+```
+ModuleExpr =
+   Module [Decl]                                   -- define a new module
+ | ModulInst ModuleExpr (Map Name ModuleExpr)      -- define by instantiation
+ | ModuleName Name                                 -- reference to a module that's in scope
+
+Decl =
+ ...
+ | Signature Name [ SigParam ]         -- Declare a signature
+ | Parameter Name Name                 -- param name, signature name
+ | Module Name ModuleExpr              -- declare a new module
+ | Import ModuleExpr (Maybe Name)      -- bring names from a module in scope
+ 
+```
 
 
 
