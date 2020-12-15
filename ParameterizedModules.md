@@ -241,6 +241,7 @@ ModuleExpr =
    Module [Decl]                                   -- define a new module
  | ModulInst ModuleExpr (Map Name ModuleExpr)      -- define by instantiation
  | ModuleName Name                                 -- reference to a module that's in scope
+ | ModuleSig ModuleExpr Name                       -- Annotate a module with a signature
 
 Decl =
  ...
