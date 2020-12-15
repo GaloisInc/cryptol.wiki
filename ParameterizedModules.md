@@ -2,7 +2,7 @@ Modules
 =======
 
 A *module* is for managing names, and may:
-  - bring things into scope via *imports*
+  - bring things into scope via *imports* (or `open`, see later)
   - define new entities via *definitions*
   - a module may export some of the entities that are in scope in it
 
@@ -11,13 +11,13 @@ Nested Modules
 
 Modules may be nested.
   - An entity that's in scope in a module, is also in scope in all
-    its nested modules (i.e., the parent module is implicity imported)
+    its nested modules (i.e., the parent module is implicit imported)
   - Names in nested module may shadow names in outer modules.
   - A nested module declaration brings a new *module entity* in scope
-  - An import may refer to either:
-    - a top-level module, found in the usual way
-    - a named module entity that is in scope
-
+  - `import` always refers to a top-level module (found in the usual way)
+  - We use `open`, which is similar to `import` but is used to bring names
+    from nested modules in scope.
+    
 
 
 Examples
@@ -30,7 +30,7 @@ Example 1: Basic use
       module B where // A nested module declaration
         x = 0x2
 
-      import B      // This is OK because `B` is in scope
+      open B        // This is OK because `B` is in scope
 
       y = x         // `x` got in scope via the import above
 
@@ -44,10 +44,10 @@ Example 2: Nested modules may refer to each other
         x = 0x2
 
       module C where
-        import B          // This is OK because `B` is in scope
+        open B       // This is OK because `B` is in scope
         z = x
 
-      import C
+      open C
 
       y = z
       // y = x            // Error: `x` is not in scope
@@ -63,13 +63,13 @@ Example 3: Importing a nested module
     module C where
 
       import qualified A    // Brings `A::B` into scope
-      import A::B           // This is the `B` imported above
+      open A::B             // This is the `B` imported above
 
 Syntactic sugar
 ---------------
-  - Define and import a nested module (see Example 1)
+  - Define and open a nested module (see Example 1)
 ```
-import module A where // Also a variant where the name can be omitted
+open module A where // Also a variant where the name can be omitted
   ...
 ```
 means
@@ -77,18 +77,18 @@ means
 module A where
   ...
 
-import A
+open A
 ```
 
 
-  - Import a nested module (see Example 3)
+  - Open a nested module (see Example 3)
 ```
-import B from A
+import open A::B    -- XXX: hm
 ```
 means
 ```
 import A as Anon
-import Anon::B
+open Anon::B
 ```
 
 
@@ -191,7 +191,7 @@ module A = M with { P = Anon1, Q = Anon2 }
 ```
    * inline declarations when only a single signature parameter:
 ```
-module A = M with
+module A = M where
   x = 64
 ```
 means:
@@ -202,7 +202,7 @@ module A = M with { P = Anon }  // P is the only parameter of `M`
 ```
    * combined import and instantiation
 ```
-import M with x = 64
+open (M where x = 64)
 ```
 
 Generative and Applicative
@@ -218,8 +218,8 @@ This can be observed when resolving names, or with `newtypes`.
 
 Anonymous modules generate new modules distinct from everything else.  Consider, for example:
 ```
-module C = M with x = 64
-module D = M with x = 64
+module C = M where x = 64
+module D = M where x = 64
 ```
 `C` and `D` are two distinct module entities that refer to *different* modules, because
 the desugared version is:
@@ -248,7 +248,7 @@ Decl =
  | Signature Name [ SigParam ]         -- Declare a signature
  | Parameter Name Name                 -- param name, signature name
  | Module Name ModuleExpr              -- declare a new module
- | Import ModuleExpr (Maybe Name)      -- bring names from a module in scope
+ | Open ModuleExpr (Maybe Name)        -- bring names from a nested module module in scope
  
 ```
 
