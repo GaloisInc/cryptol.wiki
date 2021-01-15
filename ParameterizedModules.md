@@ -1,3 +1,7 @@
+XXX: Make `parameter P : S` just declare `P` which can then be `open`-ed (at least for the core calculus)
+
+XXX: It may be useful to allow `type constraints` at the top-level of a module---this would allow constraining type parameters from *different* parameters
+
 Modules
 =======
 
